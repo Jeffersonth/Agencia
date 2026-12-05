@@ -1,6 +1,6 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { ChatWidgetLoader } from "@/components/ChatWidgetLoader";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -8,7 +8,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <Header />
       <main id="conteudo">{children}</main>
       <Footer />
-      <ChatWidgetLoader />
+      <WhatsAppButton />
     </>
   );
 }
