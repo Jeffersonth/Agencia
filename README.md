@@ -24,8 +24,6 @@ Variáveis de ambiente (veja `.env.example`):
 | `NEXT_PUBLIC_GA_ID` | Opcional. GA4 com banner de consentimento (Consent Mode). Sem ele, nada é carregado. |
 | `INDEXNOW_KEY` | Opcional. Publica `/indexnow-key.txt`; depois do deploy, rode `npm run indexnow` para enviar o sitemap ao IndexNow. |
 | `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | Opcionais. Verificação de propriedade no Google Search Console e no Bing Webmaster Tools (meta tag). Entram no HTML no build — exigem rebuild da imagem para mudar. |
-| `ANTHROPIC_API_KEY` | Opcional. Liga o chat "Pergunte à IA" (Claude). Sem ela, o chat não aparece. |
-| `CHAT_MODEL` / `CHAT_DAILY_LIMIT` | Opcionais. Modelo do chat (padrão `claude-opus-5`) e limite de mensagens por dia (padrão 500). |
 
 ## Stack
 
@@ -106,14 +104,6 @@ A especificação pede para decidir **nome e domínio antes do lançamento**. Tu
 O que é real é apresentado como real; o que é demonstração é rotulado como demonstração (empresa
 fictícia declarada, sem números apresentados como alcançados e sem depoimentos). Para publicar um
 case real, use `status: "real"` e preencha `results` com números de projeto.
-
-## Chat de IA do site
-
-- Balão "Pergunte à IA" em todas as páginas do site (`src/components/ChatWidget.tsx`), exibido só quando `/api/chat/` informa que há chave configurada.
-- `src/app/api/chat/route.ts`: resposta em streaming, esforço `low`, fallback de recusa do lado do servidor (`fallbacks: "default"`), cache de prompt na base de conhecimento, até 20 mensagens por visitante a cada 10 minutos e limite diário (`CHAT_DAILY_LIMIT`).
-- `src/lib/chat/knowledge.ts`: base de conhecimento gerada do próprio conteúdo (serviços, preços, setores, Diagnóstico, método, guias, glossário) e as regras do assistente (não inventar preços nem clientes, não dar parecer jurídico/médico, encaminhar para o Diagnóstico ou WhatsApp). Muda sozinha quando o conteúdo muda.
-- Na resposta, só viram link as páginas do próprio site e o WhatsApp; o conteúdo das conversas não é gravado pelo site.
-- Para ligar na VPS: `ANTHROPIC_API_KEY=sk-ant-... bash scripts/deploy-vps.sh` (a chave fica no `.env` da VPS).
 
 ## Ferramentas
 
