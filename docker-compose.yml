@@ -22,10 +22,6 @@ services:
       SMTP_FROM: ${SMTP_FROM:-}
       LEAD_EMAIL_TO: ${LEAD_EMAIL_TO:-}
       INDEXNOW_KEY: ${INDEXNOW_KEY:-}
-      # Chat de IA do site: fica desligado sem a chave.
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
-      CHAT_MODEL: ${CHAT_MODEL:-}
-      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-}
     networks:
       - proxy
     labels:

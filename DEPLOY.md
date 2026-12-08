@@ -90,14 +90,10 @@ Cada formulário vira um e-mail para o contato do site (ou `LEAD_EMAIL_TO`), com
 
 Se o envio falhar, o formulário oferece o WhatsApp ao visitante e o erro aparece em `docker logs agencia-site`.
 
-## Chat de IA
-
-Com `ANTHROPIC_API_KEY` no `.env` da VPS (ou `ANTHROPIC_API_KEY=... bash scripts/deploy-vps.sh`), o balão "Pergunte à IA" aparece no site. `CHAT_MODEL` e `CHAT_DAILY_LIMIT` são opcionais. Acompanhe o consumo em console.anthropic.com.
-
 ## Verificações automáticas
 
 - **CI** (`.github/workflows/ci.yml`): em cada PR e no `main`, além de typecheck e build, sobe o site e roda `npm run check`, que percorre todas as páginas e falha com link interno quebrado, título ou descrição ausentes ou repetidos, canonical errado, H1 ausente ou duplicado, JSON-LD inválido, URL do sitemap fora do ar ou 404 com status errado.
-- **Monitor** (`.github/workflows/monitor.yml`): a cada 15 minutos, testa páginas principais, `sitemap.xml`, `robots.txt`, `llms.txt`, `/api/chat/` e a validade do certificado HTTPS. Se algo falhar, abre a issue "Site fora do ar" (o GitHub avisa por e-mail) e a fecha quando o site volta. Para rodar na hora: Actions → Monitor → Run workflow.
+- **Monitor** (`.github/workflows/monitor.yml`): a cada 15 minutos, testa páginas principais, `sitemap.xml`, `robots.txt`, `llms.txt` e a validade do certificado HTTPS. Se algo falhar, abre a issue "Site fora do ar" (o GitHub avisa por e-mail) e a fecha quando o site volta. Para rodar na hora: Actions → Monitor → Run workflow.
 
 ## Search Console e Bing Webmaster Tools
 

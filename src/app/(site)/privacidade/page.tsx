@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata({
 // TODO: revisar com o jurídico/DPO antes de publicar.
 export default function PrivacidadePage() {
   return (
-    <LegalPage title="Política de Privacidade" path="/privacidade/" updatedAt="2026-09-24">
+    <LegalPage title="Política de Privacidade" path="/privacidade/" updatedAt="2026-12-05">
       <p>
         Esta política explica como a {site.legalName} (“{site.name}”), inscrita no CNPJ {site.cnpj}, trata dados pessoais coletados neste site, em
         conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018 — LGPD).
@@ -20,7 +20,7 @@ export default function PrivacidadePage() {
       <h2>1. Dados que coletamos</h2>
       <ul>
         <li>Dados informados por você em formulários: nome, empresa, WhatsApp, e-mail e a descrição do seu desafio.</li>
-        <li>Dados informados nas ferramentas (como números nas calculadoras) e mensagens enviadas ao chat de IA do site.</li>
+        <li>Dados informados nas ferramentas (como números nas calculadoras).</li>
         <li>Dados de navegação coletados por ferramentas de mensuração, como páginas visitadas e origem do acesso.</li>
         <li>Conversas pelo WhatsApp.</li>
       </ul>
@@ -38,16 +38,12 @@ export default function PrivacidadePage() {
       </p>
       <h2>4. Compartilhamento</h2>
       <p>
-        Compartilhamos dados apenas com fornecedores necessários à operação (hospedagem, e-mail, ferramentas de CRM, mensuração, WhatsApp e
-        provedores de IA com contrato de não retenção), sempre com obrigações de confidencialidade e segurança. Não vendemos dados pessoais.
+        Compartilhamos dados apenas com fornecedores necessários à operação (hospedagem, e-mail, ferramentas de CRM e mensuração, WhatsApp),
+        sempre com obrigações de confidencialidade e segurança. Não vendemos dados pessoais.
       </p>
-      <h2>5. WhatsApp e chat de IA</h2>
+      <h2>5. WhatsApp</h2>
       <p>
         As conversas pelo WhatsApp são usadas apenas para atender você e dar andamento ao que foi solicitado.
-      </p>
-      <p>
-        No site, o chat “Pergunte à IA” envia as mensagens da conversa ao provedor de IA (Anthropic) apenas para gerar a resposta. O site não grava o
-        conteúdo dessas conversas. Não informe dados pessoais sensíveis no chat; para propostas e atendimento, use o Diagnóstico ou o WhatsApp.
       </p>
       <h2>6. Armazenamento e segurança</h2>
       <p>
