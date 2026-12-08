@@ -3,7 +3,7 @@ import { createTransport } from "nodemailer";
 import { site } from "@/lib/site";
 
 /**
- * Recebe os leads dos formulários e entrega por e-mail (SMTP_USER + SMTP_PASS) e/ou
+ * Recebe os pedidos do formulário de contato e entrega por e-mail (SMTP_USER + SMTP_PASS) e/ou
  * webhook (LEAD_WEBHOOK_URL: n8n, Make, CRM). Com pelo menos um canal configurado,
  * falhar em todos devolve erro, e o formulário oferece o WhatsApp ao visitante.
  * Sem nenhum canal, o lead é registrado no log do servidor.
@@ -11,22 +11,7 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 
-const FIELDS = [
-  "nome",
-  "empresa",
-  "whatsapp",
-  "email",
-  "desafio",
-  "interesse",
-  "origem",
-  "site_informado",
-  // Diagnóstico em etapas
-  "setor",
-  "dores",
-  "volume",
-  "urgencia",
-  "recomendacao",
-] as const;
+const FIELDS = ["nome", "empresa", "whatsapp", "email", "interesse", "mensagem", "origem"] as const;
 
 type Lead = Record<(typeof FIELDS)[number], string>;
 
@@ -35,15 +20,9 @@ const LABELS: Lead = {
   empresa: "Empresa",
   whatsapp: "WhatsApp",
   email: "E-mail",
-  desafio: "Desafio / resumo",
-  interesse: "Interesse",
+  interesse: "O que precisa",
+  mensagem: "Mensagem",
   origem: "Origem",
-  site_informado: "Site informado",
-  setor: "Setor",
-  dores: "Gargalos",
-  volume: "Volume de contatos",
-  urgencia: "Urgência",
-  recomendacao: "Recomendação mostrada",
 };
 
 function clean(value: unknown, max = 2000) {
@@ -74,7 +53,7 @@ async function sendEmail(lead: Lead, receivedAt: string) {
   });
 
   const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ");
-  const company = lead.empresa && lead.empresa !== "-" ? ` (${lead.empresa})` : "";
+  const company = lead.empresa ? ` (${lead.empresa})` : "";
   const subject = oneLine(`Novo lead: ${lead.nome}${company} · ${lead.origem || "site"}`).slice(0, 180);
   const wa = whatsappOf(lead.whatsapp);
   const text = [
@@ -121,9 +100,9 @@ export async function POST(request: Request) {
   // Honeypot: robôs preenchem o campo oculto "site".
   if (clean(body.site)) return NextResponse.json({ ok: true });
 
-  // Só o desafio aceita várias linhas; os demais campos viram uma linha.
+  // Só a mensagem aceita várias linhas; os demais campos viram uma linha.
   const lead = Object.fromEntries(
-    FIELDS.map((f) => [f, f === "desafio" ? clean(body[f]) : clean(body[f]).replace(/\s*[\r\n]+\s*/g, " ")]),
+    FIELDS.map((f) => [f, f === "mensagem" ? clean(body[f]) : clean(body[f]).replace(/\s*[\r\n]+\s*/g, " ")]),
   ) as Lead;
 
   if (!lead.nome || !lead.whatsapp || body.consentimento !== "sim") {

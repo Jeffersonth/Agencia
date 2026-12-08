@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { inter, sora } from "./fonts";
+import { hanken } from "./fonts";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@/components/Analytics";
+import { Movimento } from "@/components/Movimento";
 import { graph, organizationSchema, websiteSchema } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
   },
   description: site.description,
   applicationName: site.name,
-  authors: [{ name: site.founder.name, url: site.founder.linkedin }],
+  authors: [{ name: site.founder.name, url: site.founder.url }],
   creator: site.name,
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },
@@ -34,17 +35,28 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#181240",
+  themeColor: "#0b0f1c",
   width: "device-width",
   initialScale: 1,
 };
 
+/**
+ * Roda antes da primeira pintura: escolhe a fase da página (dia das 6h às 18h, noite
+ * no resto) pelo relógio do visitante e liga as entradas animadas. Se o componente
+ * de movimento não assumir em 3 s, a classe "js" sai e nada fica escondido.
+ */
+const faseScript = `(function(){var d=document.documentElement;try{var h=new Date().getHours();d.dataset.fase=h>=6&&h<18?'dia':'noite'}catch(e){}d.classList.add('js');setTimeout(function(){if(!window.__movimento)d.classList.remove('js')},3000)})()`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="pt-BR" className={`${inter.variable} ${sora.variable}`}>
-      <body className="min-h-dvh overflow-x-clip">
+    <html lang="pt-BR" data-fase="noite" className={hanken.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: faseScript }} />
+      </head>
+      <body>
         <JsonLd data={graph(organizationSchema(), websiteSchema())} />
         {children}
+        <Movimento />
         <Analytics />
       </body>
     </html>

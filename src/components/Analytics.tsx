@@ -60,23 +60,19 @@ gtag('js',new Date());gtag('config','${GA_ID}');`}
       </Script>
       <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
       {consent === null && (
-        <div
-          role="dialog"
-          aria-label="Preferências de cookies"
-          className="fixed inset-x-4 bottom-4 z-50 mx-auto max-w-xl rounded-2xl bg-white ring-1 ring-line/60 p-5 shadow-[var(--shadow-float)] sm:p-6"
-        >
-          <p className="text-[0.95rem] text-ink">
+        <div role="dialog" aria-label="Preferências de cookies" className="cookies">
+          <p>
             Usamos cookies de medição para entender como o site é usado e melhorá-lo. Você pode aceitar ou recusar.{" "}
-            <Link href="/privacidade/" className="text-signal underline underline-offset-2">
+            <Link href="/privacidade/" className="link">
               Saiba mais
             </Link>
             .
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
-            <button type="button" onClick={() => choose("granted")} className="rounded-full bg-signal px-5 py-2.5 text-sm font-semibold text-white hover:bg-signal-600">
+          <div>
+            <button type="button" onClick={() => choose("granted")} className="btn">
               Aceitar
             </button>
-            <button type="button" onClick={() => choose("denied")} className="rounded-full border border-line-strong px-5 py-2.5 text-sm font-semibold text-ink hover:border-ink">
+            <button type="button" onClick={() => choose("denied")} className="link">
               Recusar
             </button>
           </div>
