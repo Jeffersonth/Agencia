@@ -1,57 +1,67 @@
-import { hubs, serviceHref, services } from "@/content/solutions";
-import { comparisons, guides } from "@/content/articles";
-import { sectors } from "@/content/sectors";
-import { absoluteUrl, site } from "@/lib/site";
+import { agentCan, agentFeatures, agentIncluded, deadlines, faq, processSteps, projects, sectors, siteIncluded, siteTypes } from "@/content/landing";
+import { absoluteUrl, brl, site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/** llms.txt: resumo da empresa e links principais, em Markdown, para modelos de linguagem. */
+/** llms.txt: resumo da empresa, serviços, preços, prazos e links, em Markdown, para modelos de linguagem. */
 export function GET() {
   const lines = [
     `# ${site.name}`,
     "",
-    `> ${site.name} é um estúdio de engenharia de IA que cria agentes e automações para empresas. Implantamos atendimento e vendas por IA no WhatsApp e automação de processos, e criamos sites que já nascem com IA, com foco em resultado e segurança de dados. Atende empresas de todo o Brasil, com experiência em setores regulados como jurídico e saúde. ${site.stats.years} anos de experiência e ${site.stats.projects} projetos entregues. Atendimento 100% digital, em todo o Brasil.`,
+    `> A ${site.name} cria sites (institucionais, lojas virtuais e sites dinâmicos) e agentes de IA que atendem no WhatsApp 24 horas. Fundada por ${site.founder.name}, com ${site.stats.years} anos de experiência e mais de ${site.stats.projects} sites entregues. ${site.contact.coverage}. Orçamento gratuito pelo WhatsApp ${site.contact.whatsappDisplay}.`,
     "",
-    "Todo projeto começa por um Diagnóstico pago e 100% creditável. Investimento sob consulta, definido por escopo após o Diagnóstico.",
+    "## Preços",
     "",
-    "## Soluções (núcleo: IA, Agentes & Automação)",
+    `- Sites: a partir de R$ ${brl(site.prices.site)}.`,
+    `- Agentes de IA: a partir de R$ ${brl(site.prices.agent)} de implantação, mais mensalidade.`,
+    "- Site + agente de IA: pacote sob medida, com orçamento próprio.",
+    "- O valor final depende do escopo e é enviado por escrito, em até 24 horas, antes de qualquer pagamento.",
     "",
-    ...hubs.flatMap((h) => [
-      `- [${h.name}](${absoluteUrl(`/solucoes/${h.slug}/`)}): ${h.menuDescription}`,
-      ...services
-        .filter((s) => s.solution === h.slug)
-        .map((s) => `  - [${s.name}](${absoluteUrl(serviceHref(s))}): ${s.cardDescription} Investimento sob consulta.`),
-    ]),
+    "## Criação de sites",
     "",
-    "## Criação de Sites",
+    ...siteTypes.map((t) => `- ${t.name} (${t.deadline}): ${t.text} Ideal para: ${t.ideal.toLowerCase()}.`),
     "",
-    `- [Criação de Sites](${absoluteUrl("/servicos/criacao-de-sites/")}): sites com assistente de IA, investimento sob consulta.`,
+    "### Incluso em todo site",
     "",
-    "## Setores",
+    ...siteIncluded.map((i) => `- ${i.title}: ${i.text}`),
     "",
-    ...sectors.map((s) => `- [${s.name}](${absoluteUrl(`/setores/${s.slug}/`)}): ${s.h1}`),
+    "## Agentes de IA para WhatsApp",
     "",
-    "## Páginas principais",
+    ...agentFeatures.map((f) => `- ${f.title}: ${f.text}`),
     "",
-    `- [Diagnóstico](${absoluteUrl("/diagnostico/")}): Essencial ou Completo, sob consulta; creditável no projeto.`,
-    `- [Segurança e LGPD](${absoluteUrl("/seguranca-e-lgpd/")}): API oficial do WhatsApp, dados em nome do cliente, cláusula de saída.`,
-    `- [Método](${absoluteUrl("/metodo/")}): Diagnóstico, Desenho, Construção acelerada, Validação, Operação contínua.`,
-    `- [Sobre](${absoluteUrl("/sobre/")}): a empresa e o fundador.`,
-    `- [Cases](${absoluteUrl("/cases/")}): cases reais e projetos demonstrativos (rotulados).`,
-    `- [Contato](${absoluteUrl("/contato/")}): WhatsApp ${site.contact.whatsappDisplay}, ${site.contact.email}.`,
+    "### O que o agente pode fazer",
     "",
-    "## Guias e comparativos",
+    ...agentCan.map((c) => `- ${c}`),
     "",
-    ...[...guides, ...comparisons].map(
-      (a) => `- [${a.title}](${absoluteUrl(`/conteudo/${a.kind === "guia" ? "guias" : "comparativos"}/${a.slug}/`)}): ${a.description}`,
-    ),
+    "### Incluso no agente",
     "",
-    "## Opcional",
+    ...agentIncluded.map((c) => `- ${c}`),
     "",
-    `- [Glossário](${absoluteUrl("/conteudo/glossario/")})`,
-    `- [Calculadora de ROI de Atendimento](${absoluteUrl("/ferramentas/calculadora-roi-atendimento/")})`,
-    `- [Calculadora de Custo do Atendimento](${absoluteUrl("/ferramentas/calculadora-custo-atendimento/")})`,
-    `- [Raio-X do WhatsApp](${absoluteUrl("/ferramentas/raio-x-whatsapp/")})`,
+    "## Como funciona",
+    "",
+    ...processSteps.map((s, n) => `${n + 1}. ${s.title}: ${s.text}`),
+    "",
+    "## Prazos",
+    "",
+    ...deadlines.map((d) => `- ${d.what}: ${d.days} ${d.note}.`),
+    "",
+    "## Projetos entregues",
+    "",
+    ...projects.map((p) => `- ${p.url ? `[${p.name}](${p.url})` : p.name}: ${p.kindLabel.toLowerCase()}, ${p.sector.toLowerCase()}. ${p.text}`),
+    "",
+    "## Setores atendidos",
+    "",
+    sectors.join(", ") + ".",
+    "",
+    "## Perguntas frequentes",
+    "",
+    ...faq.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Páginas",
+    "",
+    `- [Início](${absoluteUrl("/")}): serviços, agentes de IA, projetos, processo, preços e dúvidas.`,
+    `- [Contato](${absoluteUrl("/contato/")}): WhatsApp ${site.contact.whatsappDisplay}, ${site.contact.email}. ${site.contact.hours}.`,
+    `- [Política de Privacidade](${absoluteUrl("/privacidade/")})`,
+    `- [Termos de Uso](${absoluteUrl("/termos/")})`,
     "",
   ];
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

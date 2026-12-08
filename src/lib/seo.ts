@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import type { FAQ } from "@/content/types";
 import { absoluteUrl, site } from "./site";
 
-const ogImage = { url: "/opengraph-image/", width: 1200, height: 630, alt: `${site.name} — ${site.tagline}` };
+const ogImage = { url: "/opengraph-image/", width: 1200, height: 630, alt: `${site.name} | ${site.tagline}` };
 
 /** Metadata padrão de página: title, description, canonical e Open Graph. */
 export function pageMetadata({
@@ -40,7 +39,7 @@ export function pageMetadata({
 /* ───────────────────────────── Schema.org ───────────────────────────── */
 
 const ORG_ID = `${site.url}/#organization`;
-const FOUNDER_ID = `${site.url}/sobre/#fundador`;
+const FOUNDER_ID = `${site.url}/#fundador`;
 
 export function organizationSchema(full = false) {
   const base = {
@@ -52,7 +51,7 @@ export function organizationSchema(full = false) {
     description: site.description,
     areaServed: { "@type": "Country", name: "Brasil" },
     founder: { "@id": FOUNDER_ID },
-    sameAs: [site.social.linkedin, site.social.instagram],
+    sameAs: [site.social.instagram, site.founder.url],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
@@ -65,7 +64,6 @@ export function organizationSchema(full = false) {
   if (!full) return base;
   return {
     ...base,
-    legalName: site.legalName,
     taxID: site.cnpj,
     foundingDate: String(site.foundingYear),
     knowsAbout: ["Agentes de IA", "Automação de processos", "Criação de sites"],
@@ -80,8 +78,8 @@ export function founderSchema() {
     jobTitle: site.founder.jobTitle,
     worksFor: { "@id": ORG_ID },
     knowsAbout: site.founder.knowsAbout,
-    sameAs: [site.founder.linkedin],
-    url: absoluteUrl("/sobre/"),
+    sameAs: [site.founder.url, site.social.instagram],
+    url: site.founder.url,
   };
 }
 
@@ -96,21 +94,7 @@ export function websiteSchema() {
   };
 }
 
-export type Crumb = { name: string; path: string };
-
-export function breadcrumbSchema(crumbs: Crumb[]) {
-  return {
-    "@type": "BreadcrumbList",
-    itemListElement: [{ name: "Início", path: "/" }, ...crumbs].map((c, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: c.name,
-      item: absoluteUrl(c.path),
-    })),
-  };
-}
-
-export function faqSchema(faq: FAQ[]) {
+export function faqSchema(faq: readonly { q: string; a: string }[]) {
   return {
     "@type": "FAQPage",
     mainEntity: faq.map((f) => ({
@@ -157,31 +141,6 @@ export function serviceSchema({
           },
         }
       : {}),
-  };
-}
-
-export function articleSchema({
-  title,
-  description,
-  path,
-  updatedAt,
-}: {
-  title: string;
-  description: string;
-  path: string;
-  updatedAt: string;
-}) {
-  return {
-    "@type": "Article",
-    headline: title,
-    description,
-    url: absoluteUrl(path),
-    mainEntityOfPage: absoluteUrl(path),
-    inLanguage: "pt-BR",
-    datePublished: updatedAt,
-    dateModified: updatedAt,
-    author: { "@id": FOUNDER_ID, "@type": "Person", name: site.founder.name },
-    publisher: { "@id": ORG_ID },
   };
 }
 
