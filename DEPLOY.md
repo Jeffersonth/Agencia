@@ -16,7 +16,7 @@ Se a VPS usa um desses painéis (os templates da Hostinger costumam vir com eles
 4. Variáveis de ambiente (build e runtime):
    - `NEXT_PUBLIC_SITE_URL=https://solunaia.com.br`
    - `NEXT_PUBLIC_GA_ID=` (opcional)
-   - `LEAD_WEBHOOK_URL=` (webhook que recebe as mensagens do formulário, ex.: n8n)
+   - `LEAD_WEBHOOK_URL=` (webhook que recebe os leads, ex.: n8n)
    - `INDEXNOW_KEY=` (opcional)
    - `GOOGLE_SITE_VERIFICATION=` / `BING_SITE_VERIFICATION=` (opcionais; ver "Search Console e Bing Webmaster Tools" abaixo)
 5. Ative o deploy automático no push. Nesse caso o workflow `deploy.yml` não é necessário.
@@ -80,12 +80,12 @@ cat ~/.ssh/deploy_github   # copie tudo, de -----BEGIN a -----END, para o secret
 
 A partir daí, cada merge no `main` envia o código, reconstrói o contêiner e confere se o site voltou a responder. O `.env` da VPS (chaves e webhooks) é preservado. Sem os secrets, a execução mostra um aviso em vez de falhar.
 
-## Formulário por e-mail
+## Leads por e-mail
 
-Cada mensagem do formulário de contato vira um e-mail para o contato do site (ou `LEAD_EMAIL_TO`), com todos os campos e o link para responder no WhatsApp. Com Gmail:
+Cada formulário vira um e-mail para o contato do site (ou `LEAD_EMAIL_TO`), com todos os campos e o link para responder no WhatsApp. Com Gmail:
 
 1. Ative a verificação em duas etapas da conta Google.
-2. Crie uma senha de app em myaccount.google.com/apppasswords (nome: "Site Soluna") e copie os 16 caracteres, sem espaços.
+2. Crie uma senha de app em myaccount.google.com/apppasswords (nome: "Site Soluna IA") e copie os 16 caracteres, sem espaços.
 3. Na VPS: `cd /opt/agencia && SMTP_USER=seu@gmail.com SMTP_PASS=senhadeapp bash scripts/deploy-vps.sh` (os valores ficam no `.env`).
 
 Se o envio falhar, o formulário oferece o WhatsApp ao visitante e o erro aparece em `docker logs agencia-site`.
@@ -107,6 +107,6 @@ Como essas meta tags entram no HTML estático (gerado no build), mudar as variá
 
 ## Depois do primeiro deploy
 
-1. Abrir https://solunaia.com.br, testar os botões de WhatsApp e o formulário em `/contato/`.
+1. Abrir https://solunaia.com.br e testar o formulário do Diagnóstico.
 2. Verificar o domínio no Google Search Console e no Bing Webmaster Tools (acima) e enviar `/sitemap.xml`.
 3. Com `INDEXNOW_KEY` definido: `NEXT_PUBLIC_SITE_URL=https://solunaia.com.br INDEXNOW_KEY=... npm run indexnow`.
