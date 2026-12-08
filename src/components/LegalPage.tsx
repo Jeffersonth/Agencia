@@ -1,18 +1,21 @@
 import type { ReactNode } from "react";
-import { Rodape, Topo } from "@/components/Moldura";
+import { Container } from "@/components/ui";
+import { Breadcrumbs } from "@/components/sections";
 
-/** Página de texto corrido (privacidade, termos). */
-export function LegalPage({ title, updatedAt, children }: { title: string; updatedAt: string; children: ReactNode }) {
-  const date = new Date(`${updatedAt}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
+export function LegalPage({ title, path, updatedAt, children }: { title: string; path: string; updatedAt: string; children: ReactNode }) {
+  const date = new Date(`${updatedAt}T12:00:00`).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" });
   return (
     <>
-      <Topo />
-      <main id="conteudo" className="pagina">
-        <h1>{title}</h1>
-        <p className="data">Última atualização: {date}</p>
-        <div className="prosa">{children}</div>
-      </main>
-      <Rodape />
+      <section className="border-b border-line bg-mist">
+        <Container className="pb-12 pt-8 md:pt-10">
+          <Breadcrumbs items={[{ name: title, path }]} />
+          <h1 className="mt-10 text-[1.5rem] font-semibold md:text-[2.125rem]">{title}</h1>
+          <p className="mt-3 text-slate">Última atualização: {date}</p>
+        </Container>
+      </section>
+      <Container className="max-w-3xl py-16">
+        <div className="prose-site text-ink/90 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold">{children}</div>
+      </Container>
     </>
   );
 }

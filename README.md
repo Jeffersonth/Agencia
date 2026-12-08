@@ -1,19 +1,17 @@
-# Soluna — landing page
+# Soluna IA — site da agência
 
-Site da Soluna (domínio `solunaia.com.br`): **uma landing page** que leva o visitante ao WhatsApp
-e **uma página de contato**. Vende criação de sites e agentes de IA para WhatsApp, com os mesmos
-preços e a mesma finalidade do portfólio [jeffersonthales.com](https://www.jeffersonthales.com/).
-Next.js com geração estática: tudo sai em HTML completo no servidor.
+Site institucional da agência (estúdio de engenharia de IA), construído a partir da especificação
+“Estrutura Completa do Site — Agência de IA”. Next.js com geração estática: todas as páginas saem
+em HTML completo no servidor, prontas para Google e para os crawlers de IA.
 
 ## Rodando localmente
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run build      # build de produção
+npm run build      # build de produção (gera todas as páginas estáticas)
 npm start          # serve o build
 npm run typecheck
-npm run check      # com o site rodando: links, títulos, canonicals, H1, JSON-LD, sitemap, 404
 ```
 
 Variáveis de ambiente (veja `.env.example`):
@@ -21,82 +19,100 @@ Variáveis de ambiente (veja `.env.example`):
 | Variável | Uso |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Domínio público. Usado em canonicals, sitemap, Schema.org, robots.txt e llms.txt. |
-| `SMTP_USER` / `SMTP_PASS` | Mensagens do formulário por e-mail (Gmail: seu endereço + senha de app). Destino: `LEAD_EMAIL_TO` ou o e-mail de contato do site. Opcionais: `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`. |
-| `LEAD_WEBHOOK_URL` | Opcional. Também envia as mensagens para um webhook (n8n, Make, CRM). Sem e-mail nem webhook, elas vão só para o log do servidor. |
-| `NEXT_PUBLIC_GA_ID` | Opcional. GA4 com aviso de consentimento (Consent Mode). Sem ele, nada é carregado. |
-| `INDEXNOW_KEY` | Opcional. Publica `/indexnow-key.txt`; depois do deploy, rode `npm run indexnow`. |
-| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | Opcionais. Verificação no Google Search Console e no Bing Webmaster Tools (meta tag). Entram no HTML no build: exigem reconstruir a imagem para mudar. |
+| `SMTP_USER` / `SMTP_PASS` | Leads por e-mail (Gmail: seu endereço + senha de app). Destino: `LEAD_EMAIL_TO` ou o e-mail de contato do site. Opcionais: `SMTP_HOST`, `SMTP_PORT`, `SMTP_FROM`. |
+| `LEAD_WEBHOOK_URL` | Opcional. Também envia os leads para um webhook (n8n, Make, CRM). Sem e-mail nem webhook, os leads vão só para o log do servidor. |
+| `NEXT_PUBLIC_GA_ID` | Opcional. GA4 com banner de consentimento (Consent Mode). Sem ele, nada é carregado. |
+| `INDEXNOW_KEY` | Opcional. Publica `/indexnow-key.txt`; depois do deploy, rode `npm run indexnow` para enviar o sitemap ao IndexNow. |
+| `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` | Opcionais. Verificação de propriedade no Google Search Console e no Bing Webmaster Tools (meta tag). Entram no HTML no build — exigem rebuild da imagem para mudar. |
 
-## Páginas
+## Stack
 
-| URL | O que é |
-| --- | --- |
-| `/` | Landing page: headline, relógio (dia/noite), serviços, como o agente atende, projetos reais, prazos, preços, quem faz, dúvidas e a faixa "Chamar". |
-| `/contato/` | WhatsApp, e-mail, horário e formulário. |
-| `/privacidade/`, `/termos/` | Textos legais (LGPD e o aviso de cookies dependem deles). |
-| `robots.txt`, `sitemap.xml`, `llms.txt` | Gerados a partir de `src/lib/routes.ts` e `src/content/landing.ts`. |
-
-Todos os endereços do site antigo (`/solucoes/…`, `/servicos/…`, `/setores/…`, `/cases/…`,
-`/conteudo/…`, `/ferramentas/…`, `/metodo/`, `/sobre/`, `/diagnostico/` etc.) redirecionam
-com 308 para `/` ou `/contato/` (`next.config.ts`).
+- **Next.js 16** (App Router, SSG) + **React 19** + **TypeScript**
+- **Tailwind CSS 4** com o design system em `src/app/globals.css`: índigo/violeta (`#251b60 → #181240`), botões em degradê `#7c4dff → #4d7cff`, fundo claro `#f4f3fa`, texto `#14122b`, acento menta para métricas
+- **Sora** (títulos) e **Inter** (texto), auto-hospedadas via `@fontsource-variable`; ícones em linha (`lucide-react`)
+- Orbes decorativos (`src/components/Orb.tsx`) e interfaces ilustrativas em HTML/CSS (`src/components/visuals.tsx`), sem imagens de banco
 
 ## Estrutura
 
 ```
 src/
-  app/
-    page.tsx               a landing page
-    contato/page.tsx       a página de contato
-    privacidade/ termos/   textos legais
-    api/lead/              recebe o formulário → e-mail (SMTP) e/ou LEAD_WEBHOOK_URL
-    globals.css            o sistema visual inteiro (cores, tipografia, seções, movimento)
-    robots.ts sitemap.ts llms.txt/ opengraph-image.tsx icon.svg
-  content/landing.ts       serviços, projetos, prazos e perguntas frequentes
-  components/
-    Agora.tsx              o relógio: quanto uma mensagem espera a esta hora; arrastar troca dia/noite
-    Movimento.tsx          entradas das seções, contagem dos preços, botão flutuante
-    Moldura.tsx            topo, faixa "Chamar", rodapé e botão flutuante
-    Marca.tsx              símbolo, nome e o botão de WhatsApp
-    LeadForm.tsx           formulário de contato
-  lib/site.ts              nome, domínio, WhatsApp, e-mail, CNPJ, preços e mensagens do WhatsApp
-  lib/seo.ts               metadata e Schema.org (Organization, Person, FAQPage, Service + Offer)
-public/projetos/           capturas dos sites entregues
+  app/(site)/             páginas com cabeçalho e rodapé completos (uma pasta por URL, com barra final)
+  app/(focus)/            páginas de conversão com cabeçalho enxuto: /diagnostico/ e /obrigado/
+    solucoes/[solucao]/[servico]/   hubs e páginas-filhas do núcleo (molde padrão)
+    servicos/ setores/ cases/ conteudo/ ferramentas/ …
+    api/lead/             recebe formulários → LEAD_WEBHOOK_URL
+    api/visibilidade/     Teste de Visibilidade em IA (checagem técnica de um site)
+    robots.ts sitemap.ts llms.txt/ opengraph-image.tsx
+  content/                TODO o conteúdo editável (copy, preços, FAQs, cases, guias)
+  components/             componentes reutilizáveis (hero, resposta direta, passos, FAQ, CTA…)
+  lib/site.ts             nome, domínio, contato, fundador — placeholders centralizados
+  lib/seo.ts              metadata e Schema.org (Organization, Service+Offer, FAQPage, Article…)
+  lib/routes.ts           registro único de rotas (alimenta sitemap e llms.txt)
 ```
 
-### Editando
+### Editando conteúdo
 
-- **Preços, WhatsApp, e-mail, CNPJ:** `src/lib/site.ts`. Os preços aparecem na página, no título,
-  no Schema.org e no llms.txt a partir dali.
-- **Serviços, projetos, prazos e dúvidas:** `src/content/landing.ts`. Para um projeto novo, adicione
-  o item em `projects` e a captura da página em `public/projetos/<slug>.webp`.
-- **Mensagens que chegam prontas no WhatsApp:** `whatsappMessages` em `src/lib/site.ts`.
+- **Soluções e serviços do núcleo:** `src/content/solutions.ts` — cada página-filha segue o molde da
+  especificação (H1, resposta direta, para quem é, como funciona, incluso, integrações, prazo e
+  investimento, segurança, prova, FAQ, CTA, assinatura). Adicionar um item ao array cria a página,
+  a entrada no sitemap e no llms.txt.
+- **Setores:** `src/content/sectors.ts` — cada setor gera a página, o card na home, o item do menu,
+  o link no rodapé e as entradas no sitemap e no llms.txt. O guia do setor fica em `articles.ts`.
+- **Cases:** `src/content/cases.ts` (ver regra ética abaixo)
+- **Guias e comparativos:** `src/content/articles.ts` · **Glossário:** `src/content/glossary.ts`
 
-## Design
+## Mapa de páginas
 
-Direção: só tipografia, cor chapada e espaço. A ideia vem do nome (sol + luna): a página tem duas
-fases, **dia** (6h às 18h, fundo claro) e **noite** (fundo azul-noite), escolhidas pelo relógio do
-visitante; o amarelo do sol é a única cor de destaque e está sempre no botão de WhatsApp.
+Home · Soluções (hub + 4 hubs + 14 páginas-filhas) · Serviços (Sites, SEO/GEO + Auditoria, Sistemas,
+Aplicativos) · Setores (Advocacia, Saúde, Imobiliárias, Contabilidade, E-commerce, Educação) ·
+Diagnóstico · Investimento · Cases (índice + 16 páginas demonstrativas) · Método · Sobre · Segurança
+e LGPD · Conteúdo (11 guias, 6 comparativos, glossário com 40 termos) · Ferramentas (Calculadora de ROI, Teste de Visibilidade em IA) · Contato ·
+Privacidade · Termos · `robots.txt` · `sitemap.xml` · `llms.txt`.
 
-- Fonte única: **Hanken Grotesk** (variável, auto-hospedada via `@fontsource-variable`).
-- Sem degradês, sem sombras em elementos parados, sem fios, cantos retos, um único formato de botão.
-- Movimento: headline que sobe por trás de uma máscara, entradas em cascata por seção, faixa de
-  projetos em movimento contínuo (pausa ao passar o mouse; a tela rola dentro da moldura), contagem
-  dos preços e troca de fase em círculo a partir do relógio. Tudo respeita `prefers-reduced-motion`.
+## SEO, GEO e LLM SEO (o que já está implementado)
 
-## Regra de conteúdo
+- Uma intenção por URL, estrutura hub-and-spoke e links internos (hub + 2 relacionados + guia + Diagnóstico).
+- Resposta direta de 40–60 palavras logo após o H1 (marcada com `data-answer`).
+- Schema.org: Organization + WebSite em todas as páginas; BreadcrumbList; Service + Offer + FAQPage
+  nas páginas de serviço; Article + author nos guias e cases; DefinedTerm no glossário; WebApplication
+  nas ferramentas; Person (fundador) no Sobre.
+- `robots.txt` separando robôs de busca (liberados) e de treinamento (liberados por decisão; trocar em `src/app/robots.ts`).
+- `llms.txt` gerado a partir do conteúdo; `sitemap.xml` com todas as rotas; canonicals e breadcrumbs visíveis.
+- Imagem Open Graph gerada automaticamente.
+- GA4 com eventos de conversão: `whatsapp_click`, `generate_lead` (formulários, com a origem) e `tool_use` (calculadora e teste de visibilidade), respeitando o consentimento de cookies.
+- IndexNow (`npm run indexnow`), já que o índice do Bing alimenta o Copilot e outros assistentes.
 
-Só entra no site o que é real: projetos com endereço público, números do negócio e preços praticados.
-Nada de depoimento ou métrica inventada. A conversa do agente de IA é um exemplo e está rotulada
-como exemplo na página.
+## Antes de publicar (placeholders)
 
-## Pendências do dono do site
+A especificação pede para decidir **nome e domínio antes do lançamento**. Tudo está centralizado:
 
-- [ ] Confirmar razão social e CNPJ em `src/lib/site.ts`.
-- [ ] Revisar Política de Privacidade e Termos com o jurídico.
-- [ ] Depoimentos e resultados de clientes: adicionar quando houver material real e autorizado.
-- [ ] Definir `NEXT_PUBLIC_GA_ID`; verificar o domínio no Google Search Console e no Bing Webmaster
-      Tools (`GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION`) e enviar `/sitemap.xml`.
-- [ ] Configurar `SMTP_USER`/`SMTP_PASS` ou `LEAD_WEBHOOK_URL` para receber o formulário.
+- [ ] `src/lib/site.ts`: confirmar razão social, CNPJ e redes sociais (nome **Soluna IA**, fundador **Jefferson Thales**, WhatsApp e e-mail já preenchidos)
+- [ ] LinkedIn do fundador, texto da trajetória e foto em `src/app/(site)/sobre/page.tsx`
+- [ ] Logotipo definitivo, se houver além do ícone de pulso do design (`src/components/layout/Logo.tsx` e `src/app/icon.svg`)
+- [ ] Cases reais: completar AcertoCLT e Prospector CNPJ com números reais e adicionar 6–8 sites e 2–3 apps/SaaS (`src/content/cases.ts`)
+- [ ] Depoimentos reais de clientes e demais pessoas do time: o design traz nomes, depoimentos e métricas de exemplo, que **não** foram publicados (regra ética da especificação)
+- [ ] Preços dos planos de sustentação: o design mostra R$ 1.200 e R$ 3.400/mês; o site mantém "sob proposta" até a validação
+- [ ] Validar preços e prazos com a planilha de margem. Os prazos das páginas-filhas que a especificação
+      não detalhava (ex.: Central Multicanal, CRM, Integração) e os dos formatos de site e da Auditoria são **estimativas** a confirmar
+- [ ] Revisar Política de Privacidade e Termos com o jurídico/DPO
+- [ ] Configurar `LEAD_WEBHOOK_URL` (ex.: fluxo n8n → CRM + aviso no WhatsApp)
+- [ ] Números de demonstração no WhatsApp (Clínica Demo, Escritório Demo, Imobiliária Demo) — hoje apontam para o WhatsApp principal com mensagem pré-preenchida
+- [ ] Definir `NEXT_PUBLIC_GA_ID` e `INDEXNOW_KEY`; cadastrar o site no Google Search Console e no Bing Webmaster Tools e marcar `generate_lead` e `whatsapp_click` como conversões no GA4
+
+### Regra ética dos cases
+
+O que é real é apresentado como real; o que é demonstração é rotulado como demonstração (empresa
+fictícia declarada, sem números apresentados como alcançados e sem depoimentos). Para publicar um
+case real, use `status: "real"` e preencha `results` com números de projeto.
+
+## Ferramentas
+
+- **Calculadora de ROI de Atendimento:** cálculo no navegador, premissas visíveis e ajustáveis; resultado sem cadastro, relatório completo mediante contato.
+- **Calculadora de Custo do Atendimento:** custo do atendimento repetitivo, equipe equivalente, custo de ampliar o horário com pessoas e o teto mensal em que um agente ainda gera economia.
+- **Raio-X do WhatsApp:** 10 perguntas, nota de 0 a 100 e os três pontos que mais valem a pena melhorar.
+- **Teste de Visibilidade em IA:** `POST /api/visibilidade` analisa só páginas públicas do domínio informado
+  (HTTPS, conteúdo no HTML, robôs de IA no robots.txt, Schema.org, título, description, H1, sitemap, llms.txt,
+  canonical, idioma, Open Graph, tempo de resposta). Bloqueia IPs privados/locais e revalida cada redirecionamento.
 
 ## Deploy
 
