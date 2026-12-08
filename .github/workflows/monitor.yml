@@ -27,7 +27,7 @@ jobs:
         id: check
         run: |
           problems=""
-          for path in / /diagnostico/ /solucoes/ /sitemap.xml /robots.txt /llms.txt; do
+          for path in / /contato/ /sitemap.xml /robots.txt /llms.txt; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 --retry 2 --retry-delay 5 "$SITE$path" || true)
             [ "$code" = 200 ] || problems="$problems\n- \`$path\` respondeu $code"
           done

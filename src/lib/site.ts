@@ -1,58 +1,60 @@
 /**
  * Configuração central da marca.
  *
- * Nome "Soluna IA" e fundador. Domínio, contatos,
- * razão social e redes ainda são placeholders (entre colchetes ou fictícios):
- * troque aqui e o site inteiro (páginas, Schema.org, sitemap, robots.txt e llms.txt) é atualizado.
+ * A marca é "Soluna" (o "IA" fica só no domínio). Troque aqui e o site inteiro
+ * (páginas, Schema.org, sitemap, robots.txt e llms.txt) é atualizado.
  */
 export const site = {
-  name: "Soluna IA",
-  legalName: "[Razão Social da Soluna IA]",
-  cnpj: "00.000.000/0000-00",
+  name: "Soluna",
+  legalName: "Soluna",
+  cnpj: "49.954.895/0001-92",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://solunaia.com.br").replace(/\/$/, ""),
-  tagline: "Agentes de IA e Automação para Empresas",
+  tagline: "Criação de sites e agentes de IA para WhatsApp",
   description:
-    "Agentes de IA, automações e sites que fazem sua empresa atender, vender e operar 24/7. Diagnóstico com ROI. Atendemos todo o Brasil.",
+    "A Soluna cria sites que vendem e agentes de IA que atendem no WhatsApp 24 horas. Sites a partir de R$ 1.000, agentes de IA a partir de R$ 1.500. Orçamento gratuito pelo WhatsApp.",
   locale: "pt_BR",
   foundingYear: 2022,
   stats: {
-    years: "4+",
-    projects: "300+",
+    years: "4",
+    projects: "300",
+  },
+  prices: {
+    site: 1000,
+    agent: 1500,
   },
   founder: {
     name: "Jefferson Thales",
-    jobTitle: "Fundador · Arquitetura de IA",
-    linkedin: "https://www.linkedin.com/in/[perfil-do-fundador]",
-    knowsAbout: [
-      "Agentes de IA",
-      "Automação de processos",
-      "Engenharia de software",
-      "Criação de sites",
-      "LGPD aplicada a IA",
-    ],
+    jobTitle: "Fundador",
+    url: "https://www.jeffersonthales.com/",
+    knowsAbout: ["Criação de sites", "Agentes de IA para WhatsApp", "SEO", "Lojas virtuais"],
   },
   contact: {
     // Somente dígitos, com DDI e DDD (ex.: 5511999999999)
     whatsapp: "5511924574553",
-    whatsappDisplay: "+55 (11) 92457-4553",
+    whatsappDisplay: "(11) 92457-4553",
     email: "suporte@solunaia.com.br",
-    coverage: "Atendimento 100% digital, em todo o Brasil",
+    coverage: "Atendimento online para todo o Brasil",
     hours: "Segunda a sexta, das 9h às 18h",
   },
   social: {
-    linkedin: "https://www.linkedin.com/company/[soluna-ia]",
-    instagram: "https://www.instagram.com/[soluna.ia]",
+    instagram: "https://www.instagram.com/jeffersonth.dev/",
   },
 } as const;
 
-export function whatsappLink(message?: string) {
-  const base = `https://wa.me/${site.contact.whatsapp}`;
-  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+/** Mensagens que já chegam escritas no WhatsApp, uma por intenção. */
+export const whatsappMessages = {
+  default: "Olá! Vim pelo site da Soluna e quero um orçamento gratuito.",
+  site: "Olá! Vim pelo site da Soluna e quero um orçamento de site.",
+  agent: "Olá! Vim pelo site da Soluna e quero um agente de IA para o meu WhatsApp.",
+  both: "Olá! Vim pelo site da Soluna e quero o orçamento do pacote site + agente de IA.",
+} as const;
+
+export function whatsappLink(message: string = whatsappMessages.default) {
+  return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(message)}`;
 }
 
 export function absoluteUrl(path = "/") {
   return `${site.url}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-export const brl = (value: number) =>
-  value.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+export const brl = (value: number) => value.toLocaleString("pt-BR", { maximumFractionDigits: 0 });
