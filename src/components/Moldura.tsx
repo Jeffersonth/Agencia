@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Building2, Clock, Mail, MapPin } from "lucide-react";
 import { MenuCelular } from "@/components/MenuCelular";
 import { InstagramGlyph, Logo, WhatsAppCTA, WhatsAppGlyph } from "@/components/ui";
 import { site, whatsappLink } from "@/lib/site";
@@ -92,6 +92,9 @@ export function Rodape() {
             </li>
             <li className="flex items-start gap-2.5">
               <MapPin aria-hidden className="mt-1 size-4 shrink-0 text-lilac" /> {site.contact.coverage}
+            </li>
+            <li className="flex items-start gap-2.5">
+              <Building2 aria-hidden className="mt-1 size-4 shrink-0 text-lilac" /> CNPJ {site.cnpj}
             </li>
           </ul>
         </div>
