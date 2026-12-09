@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin } from "lucide-react";
+import { Building2, Clock, Mail, MapPin } from "lucide-react";
 import { JsonLd } from "@/components/JsonLd";
 import { LeadForm } from "@/components/LeadForm";
 import { Flutuante, Rodape, Topo } from "@/components/Moldura";
@@ -101,6 +101,17 @@ export default function Contato() {
                     <div>
                       <h2 className="text-[1.02rem] font-semibold">Onde atendemos</h2>
                       <p className="text-[0.96rem]">{site.contact.coverage}</p>
+                    </div>
+                  </li>
+                  <li data-reveal style={ordem(3)} className="glass spot flex items-start gap-4 p-6">
+                    <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-violet/25 text-lilac">
+                      <Building2 aria-hidden className="size-5" />
+                    </span>
+                    <div>
+                      <h2 className="text-[1.02rem] font-semibold">Empresa</h2>
+                      <p className="text-[0.96rem]">
+                        {site.name} · CNPJ {site.cnpj}
+                      </p>
                     </div>
                   </li>
                 </ul>
