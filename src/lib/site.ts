@@ -32,7 +32,7 @@ export const site = {
     // Somente dígitos, com DDI e DDD (ex.: 5511999999999)
     whatsapp: "5511924574553",
     whatsappDisplay: "(11) 92457-4553",
-    email: "suporte@solunaia.com.br",
+    email: "jefferson@solunaia.com.br",
     coverage: "Atendimento online para todo o Brasil",
     hours: "Segunda a sexta, das 9h às 18h",
   },
