@@ -237,7 +237,7 @@ export const faq = [
   },
   {
     q: "Quanto custa um agente de IA?",
-    a: "A partir de R$ 1.500 de implantação, mais a mensalidade. O valor final depende dos canais, das integrações e do volume de atendimentos.",
+    a: "A mensalidade começa em R$ 799. A implantação custa R$ 1.000, em até 15 vezes no cartão, e só é cobrada depois de 15 dias de teste grátis, se você decidir continuar. O valor final depende das integrações e do volume de atendimentos.",
   },
   {
     q: "Quanto tempo leva para ficar pronto?",

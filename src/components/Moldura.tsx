@@ -14,6 +14,8 @@ const nav = [
   { href: "/contato/", label: "Contato" },
 ];
 
+const navRodape = [...nav, { href: "/guia/", label: "Guias" }];
+
 /** Cabeçalho fixo: transparente sobre o hero, fundo sólido depois de rolar. */
 export function Topo() {
   return (
@@ -60,7 +62,7 @@ export function Rodape() {
         <nav aria-label="Rodapé">
           <p className="font-[family-name:var(--font-display)] text-sm font-semibold uppercase tracking-[0.14em] text-ink">Navegue</p>
           <ul className="mt-5 grid gap-2.5 text-[0.98rem]">
-            {nav.map((item) => (
+            {navRodape.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="transition-colors hover:text-ink">
                   {item.label}

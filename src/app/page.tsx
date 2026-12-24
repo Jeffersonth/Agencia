@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
@@ -44,6 +45,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ChatDemo } from "@/components/landing/ChatDemo";
 import { Hero } from "@/components/landing/Hero";
 import { ProjectGallery } from "@/components/landing/ProjectGallery";
+import { SegmentLinks } from "@/components/SegmentLinks";
 import { Flutuante, Rodape, Topo } from "@/components/Moldura";
 import { Container, Section, SectionHeading, WhatsAppCTA, WhatsAppGlyph, cx, ordem } from "@/components/ui";
 import {
@@ -129,7 +131,8 @@ export default function Home() {
             name: "Agentes de IA para WhatsApp",
             description: "Agente de IA que atende, qualifica e agenda 24 horas no WhatsApp e no site, treinado com os dados da empresa.",
             path: "/#agentes",
-            price: site.prices.agent,
+            price: site.prices.agentMonthly,
+            monthly: true,
           }),
         )}
       />
@@ -318,8 +321,8 @@ export default function Home() {
               title="Um atendente que responde em segundos, 24 horas por dia."
               text={
                 <>
-                  Treinado com os dados da sua empresa, o agente conversa como uma pessoa, tira dúvidas, qualifica o contato e agenda. A partir de{" "}
-                  <strong className="font-semibold text-ink">R$ {brl(site.prices.agent)}</strong> de implantação, mais a mensalidade.
+                  Treinado com os dados da sua empresa, o agente conversa como uma pessoa, tira dúvidas, qualifica o contato e agenda. Você testa {site.prices.agentTrialDays} dias grátis. Depois, a partir de{" "}
+                  <strong className="font-semibold text-ink">R$ {brl(site.prices.agentMonthly)} por mês</strong>.
                 </>
               }
             />
@@ -368,6 +371,19 @@ export default function Home() {
                 </li>
               ))}
             </ul>
+
+            <div data-reveal className="glass mt-6 p-6 md:p-8">
+              <h3 className="text-[1.2rem] font-bold">Veja o agente de IA do seu segmento</h3>
+              <p className="mt-2 text-[0.94rem]">Cada página tem uma conversa de exemplo, a calculadora de perdas e as dúvidas daquele tipo de negócio.</p>
+              <SegmentLinks className="mt-6" />
+              <p className="mt-6 text-[0.94rem]">
+                Quer entender antes de decidir? Leia o{" "}
+                <Link href="/guia/agente-de-ia-para-whatsapp/" className="font-semibold text-sky underline underline-offset-4">
+                  guia sobre agente de IA para WhatsApp
+                </Link>
+                .
+              </p>
+            </div>
 
             {/* Implantação */}
             <div className="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
@@ -540,9 +556,12 @@ export default function Home() {
                 <p className="mt-7 text-[0.9rem]">a partir de</p>
                 <p className="font-[family-name:var(--font-display)] text-[3.2rem] font-bold leading-none tracking-[-0.04em] text-ink">
                   <span className="mr-1.5 text-[1.4rem] font-semibold text-mute">R$</span>
-                  <span data-conta={site.prices.agent}>{brl(site.prices.agent)}</span>
+                  <span data-conta={site.prices.agentMonthly}>{brl(site.prices.agentMonthly)}</span>
+                  <span className="ml-1.5 text-[1.1rem] font-semibold tracking-normal text-mute">por mês</span>
                 </p>
-                <p className="mt-2 text-[0.9rem] text-lilac">de implantação + mensalidade</p>
+                <p className="mt-2 text-[0.9rem] text-lilac">
+                  {site.prices.agentTrialDays} dias grátis. Implantação de R$ {brl(site.prices.agentSetup)}, em até {site.prices.agentSetupInstallments}x, só se você continuar.
+                </p>
                 <ul className="mt-6 grid gap-3 text-[0.94rem]">
                   {agentIncluded.map((i) => (
                     <CheckItem key={i}>{i}</CheckItem>

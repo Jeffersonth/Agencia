@@ -46,7 +46,7 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", gap: 16 }}>
-          {[`Sites a partir de R$ ${brl(site.prices.site)}`, `Agentes de IA a partir de R$ ${brl(site.prices.agent)}`].map((t) => (
+          {[`Sites a partir de R$ ${brl(site.prices.site)}`, `Agentes de IA a partir de R$ ${brl(site.prices.agentMonthly)} por mês`].map((t) => (
             <div key={t} style={{ display: "flex", fontSize: 26, padding: "12px 26px", borderRadius: 999, border: "2px solid rgba(255,255,255,0.22)", background: "rgba(255,255,255,0.06)" }}>
               {t}
             </div>

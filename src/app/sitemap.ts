@@ -7,8 +7,8 @@ const LAST_MODIFIED = new Date("2026-12-08");
 export default function sitemap(): MetadataRoute.Sitemap {
   return allRoutes().map((r) => ({
     url: absoluteUrl(r.path),
-    lastModified: LAST_MODIFIED,
-    changeFrequency: r.group === "legal" ? "yearly" : "weekly",
+    lastModified: r.updated ? new Date(r.updated) : LAST_MODIFIED,
+    changeFrequency: r.group === "legal" ? "yearly" : r.group === "guias" ? "monthly" : "weekly",
     priority: r.priority,
   }));
 }

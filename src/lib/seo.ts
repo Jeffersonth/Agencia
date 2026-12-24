@@ -110,12 +110,15 @@ export function serviceSchema({
   description,
   path,
   price,
+  monthly,
   serviceType,
 }: {
   name: string;
   description: string;
   path: string;
   price?: number;
+  /** Quando true, o preço é uma mensalidade. */
+  monthly?: boolean;
   serviceType?: string;
 }) {
   return {
@@ -132,15 +135,40 @@ export function serviceSchema({
             "@type": "Offer",
             priceCurrency: "BRL",
             priceSpecification: {
-              "@type": "PriceSpecification",
+              "@type": monthly ? "UnitPriceSpecification" : "PriceSpecification",
               minPrice: price,
               priceCurrency: "BRL",
+              ...(monthly ? { unitCode: "MON" } : {}),
             },
             availability: "https://schema.org/InStock",
             url: absoluteUrl(path),
           },
         }
       : {}),
+  };
+}
+
+export function articleSchema({ title, description, path, published, updated }: { title: string; description: string; path: string; published: string; updated: string }) {
+  return {
+    "@type": "Article",
+    "@id": `${absoluteUrl(path)}#artigo`,
+    headline: title,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl(ogImage.url),
+    datePublished: published,
+    dateModified: updated,
+    inLanguage: "pt-BR",
+    author: { "@id": FOUNDER_ID },
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function breadcrumbSchema(items: readonly { name: string; path: string }[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((i, n) => ({ "@type": "ListItem", position: n + 1, name: i.name, item: absoluteUrl(i.path) })),
   };
 }
 
