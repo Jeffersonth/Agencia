@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CalendarCheck, CheckCheck, UserCheck } from "lucide-react";
 
 type Fala = { de: "cliente" | "agente" | "acao"; texto: string };
@@ -28,17 +28,48 @@ const CURTA: Fala[] = [
 
 type Estado = { prontas: number; parcial: string; digitando: number | null };
 
-/** Mostra a conversa fala a fala, com o agente "digitando", e recomeça em laço. */
+/**
+ * Mostra a conversa fala a fala, com o agente "digitando", e recomeça em laço.
+ * Só começa depois que a página termina de carregar e fica pausada enquanto
+ * o balão está fora da tela, para não disputar o processador com o resto.
+ */
 function useConversa(falas: Fala[], velocidade = 16) {
+  const caixa = useRef<HTMLDivElement>(null);
   const [estado, setEstado] = useState<Estado>({ prontas: falas.length, parcial: "", digitando: null });
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const alvo = caixa.current;
+    if (!alvo) return;
     let cancelado = false;
+    let visivel = false;
+    let acordar: (() => void) | null = null;
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const espera = (ms: number) => new Promise<void>((ok) => timers.push(setTimeout(ok, ms)));
+    const pausa = (ms: number) => new Promise<void>((ok) => timers.push(setTimeout(ok, ms)));
+    const quandoVisivel = () =>
+      visivel || cancelado ? Promise.resolve() : new Promise<void>((ok) => (acordar = ok));
+    const espera = async (ms: number) => {
+      await pausa(ms);
+      await quandoVisivel();
+    };
+
+    const io = new IntersectionObserver(([entrada]) => {
+      visivel = entrada.isIntersecting;
+      if (visivel && acordar) {
+        acordar();
+        acordar = null;
+      }
+    });
+    io.observe(alvo);
+
+    const carregou = () =>
+      document.readyState === "complete"
+        ? Promise.resolve()
+        : new Promise<void>((ok) => window.addEventListener("load", () => ok(), { once: true }));
 
     async function rodar() {
+      await carregou();
+      await espera(1200);
       while (!cancelado) {
         setEstado({ prontas: 0, parcial: "", digitando: null });
         await espera(700);
@@ -62,11 +93,13 @@ function useConversa(falas: Fala[], velocidade = 16) {
     rodar();
     return () => {
       cancelado = true;
+      io.disconnect();
       timers.forEach(clearTimeout);
+      acordar?.();
     };
   }, [falas, velocidade]);
 
-  return estado;
+  return { estado, caixa };
 }
 
 function Baloes({ falas, estado, pequeno }: { falas: Fala[]; estado: Estado; pequeno?: boolean }) {
@@ -124,9 +157,9 @@ function Cabecalho({ pequeno }: { pequeno?: boolean }) {
 
 /** Celular do hero: conversa curta em laço. */
 export function HeroChat() {
-  const estado = useConversa(CURTA, 22);
+  const { estado, caixa } = useConversa(CURTA, 22);
   return (
-    <div className="overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#0d0c26] shadow-[var(--shadow-float)]" aria-hidden>
+    <div ref={caixa} className="overflow-hidden rounded-[1.7rem] border border-white/15 bg-[#0d0c26] shadow-[var(--shadow-float)]" aria-hidden>
       <Cabecalho pequeno />
       <div className="flex h-[13.5rem] flex-col justify-end gap-2 p-3">
         <Baloes falas={CURTA} estado={estado} pequeno />
@@ -137,14 +170,14 @@ export function HeroChat() {
 
 /** Demonstração completa da seção de agentes: conversa + o que o agente fez. */
 export function ChatDemo() {
-  const estado = useConversa(CONVERSA);
+  const { estado, caixa } = useConversa(CONVERSA);
   const feitos = [
     { icon: UserCheck, texto: "Contato registrado", a_partir: 5 },
     { icon: CalendarCheck, texto: "Horário agendado", a_partir: 8 },
     { icon: CheckCheck, texto: "Confirmação enviada", a_partir: 9 },
   ];
   return (
-    <div className="aro">
+    <div ref={caixa} className="aro">
       <div className="relative overflow-hidden rounded-[var(--radius-card)] bg-[#0d0c26]">
         <div className="flex items-center justify-between border-b border-white/10 pr-5">
           <Cabecalho />

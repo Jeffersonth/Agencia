@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Rodape, Topo } from "@/components/Moldura";
 import { Container, WhatsAppCTA } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "Página não encontrada",
+  description: "O endereço mudou ou nunca existiu. Veja os sites e agentes de IA da Soluna na página inicial.",
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (
