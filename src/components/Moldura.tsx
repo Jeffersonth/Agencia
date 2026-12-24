@@ -102,7 +102,7 @@ export function Rodape() {
         </div>
       </div>
       <div className="relative border-t border-white/[0.08]">
-        <div className="container-site flex flex-col gap-3 py-6 text-sm text-dim md:flex-row md:items-center md:justify-between">
+        <div className="container-site flex flex-col gap-3 py-6 text-sm text-mute md:flex-row md:items-center md:justify-between">
           <p>
             © {new Date().getFullYear()} {site.name} · CNPJ {site.cnpj}
           </p>

@@ -530,6 +530,16 @@
   animation: sobe 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
   animation-delay: calc(var(--i, 0) * 110ms);
 }
+/* O título principal é o maior elemento da primeira tela (LCP): ele só desliza,
+   sem partir de opacidade 0, para o Google considerá-lo pintado de imediato. */
+h1.hero-in {
+  animation-name: desliza;
+}
+@keyframes desliza {
+  from {
+    transform: translateY(22px);
+  }
+}
 
 /* A captura do site rola sozinha dentro da moldura; no card, só ao passar o mouse. */
 .tela-rola img {

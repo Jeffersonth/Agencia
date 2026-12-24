@@ -120,8 +120,10 @@ export function ParticleNetwork({ className }: { className?: string }) {
     }
 
     build();
-    if (reduce) {
-      // campo estático (sem loop, sem reação ao cursor)
+    // Sem mouse (celular/tablet) a rede não reage a nada: desenha um campo
+    // estático e poupa o processador, como no prefers-reduced-motion.
+    const semCursor = !window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduce || semCursor) {
       draw();
       return () => {};
     }
@@ -142,13 +144,32 @@ export function ParticleNetwork({ className }: { className?: string }) {
     document.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", onResize);
 
+    // Desenha o primeiro quadro já e só anima depois que a página carregou.
+    draw();
+    let visivel = false;
+    let liberado = false;
     const io = new IntersectionObserver(
-      ([entry]) => (entry.isIntersecting ? start() : stop()),
+      ([entry]) => {
+        visivel = entry.isIntersecting;
+        if (visivel && liberado) start();
+        else stop();
+      },
       { threshold: 0.01 },
     );
     io.observe(parent);
+    let espera: ReturnType<typeof setTimeout> | undefined;
+    const liberar = () => {
+      espera = setTimeout(() => {
+        liberado = true;
+        if (visivel) start();
+      }, 1000);
+    };
+    if (document.readyState === "complete") liberar();
+    else window.addEventListener("load", liberar, { once: true });
 
     return () => {
+      clearTimeout(espera);
+      window.removeEventListener("load", liberar);
       stop();
       io.disconnect();
       window.removeEventListener("pointermove", onMove);

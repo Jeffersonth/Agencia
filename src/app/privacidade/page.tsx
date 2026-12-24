@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Política de Privacidade",
-  description: `Como a ${site.name} coleta, usa e protege dados pessoais, conforme a LGPD.`,
+  description: `Como a ${site.name} coleta, usa, guarda e protege os dados pessoais de quem fala com a gente pelo site e pelo WhatsApp, conforme a LGPD.`,
   path: "/privacidade/",
 });
 

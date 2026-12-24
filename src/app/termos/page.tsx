@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Termos de Uso",
-  description: `Condições de uso do site da ${site.name}.`,
+  description: `Condições de uso do site da ${site.name}: conteúdo informativo, exemplos de projetos, propriedade intelectual, privacidade e foro.`,
   path: "/termos/",
 });
 

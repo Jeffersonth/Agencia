@@ -11,7 +11,7 @@ export const site = {
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://solunaia.com.br").replace(/\/$/, ""),
   tagline: "Criação de sites e agentes de IA para WhatsApp",
   description:
-    "A Soluna cria sites que vendem e agentes de IA que atendem no WhatsApp 24 horas. Sites a partir de R$ 1.000 e agentes de IA a partir de R$ 799 por mês, com 15 dias grátis.",
+    "Sites que vendem e agentes de IA que atendem no WhatsApp 24 horas. Sites a partir de R$ 1.000 e agentes de IA a partir de R$ 799 por mês, com 15 dias grátis.",
   locale: "pt_BR",
   foundingYear: 2022,
   stats: {
