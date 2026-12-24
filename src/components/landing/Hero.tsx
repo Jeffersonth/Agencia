@@ -83,7 +83,7 @@ export function Hero() {
               Sites a partir de <strong className="font-semibold text-ink">R$ {brl(site.prices.site)}</strong>
             </li>
             <li className="rounded-full border border-white/12 bg-white/[0.04] px-4 py-2">
-              Agentes de IA a partir de <strong className="font-semibold text-ink">R$ {brl(site.prices.agent)}</strong>
+              Agentes de IA a partir de <strong className="font-semibold text-ink">R$ {brl(site.prices.agentMonthly)} por mês</strong>
             </li>
           </ul>
           <p className="hero-in mt-6 text-[0.88rem] text-dim" style={ordem(5)}>

@@ -33,6 +33,7 @@ Variáveis de ambiente (veja `.env.example`):
 | --- | --- |
 | `/` | Landing page: hero, números, problema, criação de sites (formatos, inclusos, extras, entrega), agentes de IA (demonstração, recursos, segmentos, implantação), site + agente, projetos reais, processo e prazos, preços, setores, quem faz, dúvidas e chamada final. |
 | `/contato/` | WhatsApp, e-mail, horário, formulário e os passos até a proposta. |
+| `/guia/`, `/guia/<slug>/` | Guias (SEO). Todo o texto fica em `src/content/guias.ts`; número só com fonte ou marcado como exemplo. |
 | `/privacidade/`, `/termos/` | Textos legais (o formulário e o aviso de cookies apontam para eles). |
 | `robots.txt`, `sitemap.xml`, `llms.txt` | Gerados a partir de `src/lib/routes.ts` e `src/content/landing.ts`. |
 
@@ -51,6 +52,8 @@ src/
     api/lead/              recebe o formulário → e-mail (SMTP) e/ou LEAD_WEBHOOK_URL
     globals.css            o design system (cores, vidro, botões, luzes, movimento)
     robots.ts sitemap.ts llms.txt/ opengraph-image.tsx icon.svg
+  content/guias.ts         textos dos guias
+  content/segmentos.ts     links das páginas por segmento (subdomínios)
   content/landing.ts       TODO o conteúdo: serviços, inclusos, agente, projetos, prazos, dúvidas
   components/
     landing/Hero.tsx           primeira dobra (site real rolando + agente no celular)

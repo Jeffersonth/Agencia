@@ -358,6 +358,42 @@
   .prosa li::marker {
     color: var(--color-violet-300);
   }
+  .prosa h3 {
+    margin-top: 1.7em;
+    font-size: 1.1rem;
+  }
+  .prosa ol {
+    padding-left: 1.4rem;
+    list-style: decimal;
+  }
+  .prosa blockquote {
+    border-radius: 1rem;
+    background: rgb(255 255 255 / 0.05);
+    padding: 1rem 1.25rem;
+    color: var(--color-ink);
+  }
+  .prosa strong {
+    color: var(--color-ink);
+  }
+  .prosa .tabela {
+    overflow-x: auto;
+  }
+  .prosa table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: clamp(0.84rem, 2.4vw, 0.95rem);
+    line-height: 1.5;
+  }
+  .prosa th,
+  .prosa td {
+    border-bottom: 1px solid rgb(255 255 255 / 0.12);
+    padding: 0.7rem 0.9rem 0.7rem 0;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prosa th {
+    color: var(--color-ink);
+  }
   .prosa a {
     color: var(--color-lilac);
     text-decoration: underline;

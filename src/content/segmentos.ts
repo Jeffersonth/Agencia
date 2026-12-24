@@ -1,0 +1,21 @@
+/** Páginas de cada segmento, publicadas em endereços próprios. */
+export const segments = [
+  { name: "Clínicas", link: "Agente de IA para clínicas", url: "https://clinicas.inovalabs.io/", text: "responde, marca e confirma consultas." },
+  { name: "Medicina ocupacional", link: "Agente de IA para medicina ocupacional", url: "https://aso.inovalabs.io/", text: "controla vencimentos de ASO e agenda exames." },
+  { name: "Pet shops e veterinárias", link: "Agente de IA para pet shops", url: "https://pet.solunaia.com.br/", text: "avisa vacina, banho e ração na hora certa." },
+  { name: "Advogados", link: "Agente de IA para advogados", url: "https://advogados.solunaia.com.br/", text: "faz a triagem, organiza documentos e informa o andamento." },
+  { name: "Contabilidade", link: "Agente de IA para contabilidade", url: "https://contabil.solunaia.com.br/", text: "cobra documentos do mês e envia guias." },
+  { name: "Corretoras de seguros", link: "Agente de IA para corretoras de seguros", url: "https://seguros.solunaia.com.br/", text: "avisa a renovação e prepara a recotação." },
+  { name: "Imobiliárias", link: "Agente de IA para imobiliárias", url: "https://imobiliarias.solunaia.com.br/", text: "responde o lead, qualifica e agenda a visita." },
+  { name: "Energia solar", link: "Agente de IA para energia solar", url: "https://solar.solunaia.com.br/", text: "lê a conta de luz e envia a pré-proposta." },
+  { name: "Lojas virtuais", link: "Agente de IA para lojas virtuais", url: "https://lojas.solunaia.com.br/", text: "tira a dúvida e recupera o carrinho abandonado." },
+  { name: "Pousadas e hotéis", link: "Agente de IA para pousadas e hotéis", url: "https://hoteis.solunaia.com.br/", text: "informa disponibilidade e fecha a reserva direta." },
+  { name: "Restaurantes", link: "Agente de IA para restaurantes", url: "https://delivery.solunaia.com.br/", text: "tira o pedido, calcula a entrega e cobra por Pix." },
+  { name: "Escolas e cursos", link: "Agente de IA para escolas", url: "https://escolas.solunaia.com.br/", text: "lembra o vencimento e negocia mensalidades." },
+  { name: "Academias", link: "Agente de IA para academias", url: "https://academias.solunaia.com.br/", text: "chama o aluno que está sumindo antes do cancelamento." },
+  { name: "Oficinas", link: "Agente de IA para oficinas", url: "https://oficinas.solunaia.com.br/", text: "envia o orçamento com fotos e coleta a aprovação." },
+  { name: "Condomínios", link: "Agente de IA para condomínios", url: "https://condominios.solunaia.com.br/", text: "envia segunda via, reserva o salão e registra ocorrências." },
+  { name: "Avaliações no Google", link: "Agente de IA para avaliações no Google", url: "https://avaliacoes.solunaia.com.br/", text: "pede a avaliação e rascunha as respostas." },
+  { name: "Distribuidoras", link: "Agente de IA para distribuidoras", url: "https://distribuidoras.solunaia.com.br/", text: "recebe pedido por texto, áudio ou foto." },
+  { name: "Recrutamento", link: "Agente de IA para recrutamento", url: "https://vagas.solunaia.com.br/", text: "faz a triagem dos candidatos e agenda entrevistas." },
+] as const;

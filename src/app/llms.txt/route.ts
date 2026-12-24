@@ -1,4 +1,6 @@
 import { agentCan, agentFeatures, agentIncluded, deadlines, faq, processSteps, projects, sectors, siteIncluded, siteTypes } from "@/content/landing";
+import { guides, guidePath } from "@/content/guias";
+import { segments } from "@/content/segmentos";
 import { absoluteUrl, brl, site } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -13,7 +15,7 @@ export function GET() {
     "## Preços",
     "",
     `- Sites: a partir de R$ ${brl(site.prices.site)}.`,
-    `- Agentes de IA: a partir de R$ ${brl(site.prices.agent)} de implantação, mais mensalidade.`,
+    `- Agentes de IA: a partir de R$ ${brl(site.prices.agentMonthly)} por mês, com ${site.prices.agentTrialDays} dias grátis. Implantação de R$ ${brl(site.prices.agentSetup)}, em até ${site.prices.agentSetupInstallments} vezes no cartão, cobrada só depois do teste.`,
     "- Site + agente de IA: pacote sob medida, com orçamento próprio.",
     "- O valor final depende do escopo e é enviado por escrito, em até 24 horas, antes de qualquer pagamento.",
     "",
@@ -56,6 +58,14 @@ export function GET() {
     "## Perguntas frequentes",
     "",
     ...faq.flatMap((f) => [`### ${f.q}`, "", f.a, ""]),
+    "## Agentes de IA por segmento",
+    "",
+    ...segments.map((s) => `- [${s.name}](${s.url}): ${s.text}`),
+    "",
+    "## Guias",
+    "",
+    ...guides.map((g) => `- [${g.title}](${absoluteUrl(guidePath(g.slug))}): ${g.description}`),
+    "",
     "## Páginas",
     "",
     `- [Início](${absoluteUrl("/")}): serviços, agentes de IA, projetos, processo, preços e dúvidas.`,
