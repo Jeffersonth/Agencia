@@ -388,7 +388,7 @@ export default function Home() {
             {/* Implantação */}
             <div className="mt-16 grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
               <div data-reveal>
-                <h3 className="text-[1.3rem] font-bold">Do zero ao agente atendendo em 7 a 15 dias</h3>
+                <h3 className="text-[1.3rem] font-bold">Do zero ao agente atendendo em 3 a 7 dias</h3>
                 <p className="mt-3 text-[0.98rem] leading-relaxed">Você não precisa entender de tecnologia. Nós cuidamos do treinamento, dos testes e da conexão com o seu WhatsApp.</p>
                 <div className="glass mt-7 p-6">
                   <p className="text-[0.78rem] font-semibold uppercase tracking-[0.12em] text-lilac">Incluso no agente</p>

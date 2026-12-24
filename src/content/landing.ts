@@ -191,7 +191,7 @@ export const processSteps = [
 ] as const;
 
 export const deadlines = [
-  { what: "Agente de IA", days: "7 a 15", note: "dias para estar atendendo" },
+  { what: "Agente de IA", days: "3 a 7", note: "dias para estar atendendo" },
   { what: "Site institucional", days: "15 a 20", note: "dias para estar no ar" },
   { what: "Loja virtual ou site dinâmico", days: "25 a 40", note: "dias para estar no ar" },
 ] as const;
@@ -241,7 +241,7 @@ export const faq = [
   },
   {
     q: "Quanto tempo leva para ficar pronto?",
-    a: "Sites institucionais ficam prontos em 15 a 20 dias. Lojas virtuais e sites dinâmicos, em 25 a 40 dias. Agentes de IA, em 7 a 15 dias.",
+    a: "Sites institucionais ficam prontos em 15 a 20 dias. Lojas virtuais e sites dinâmicos, em 25 a 40 dias. Agentes de IA, em 3 a 7 dias.",
   },
   {
     q: "Hospedagem e domínio estão inclusos?",
