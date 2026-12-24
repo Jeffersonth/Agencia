@@ -11,9 +11,10 @@ import { site } from "@/lib/site";
  * Verificação de propriedade no Google Search Console e no Bing Webmaster
  * Tools: cole o código que cada ferramenta fornece (método "tag HTML") nas
  * variáveis de ambiente GOOGLE_SITE_VERIFICATION / BING_SITE_VERIFICATION.
- * Sem elas, nenhuma das duas meta tags é renderizada.
+ * O código do Google já vem como padrão (ele é público: aparece no HTML), para
+ * a verificação não depender do .env da VPS. A variável, se preenchida, vence.
  */
-const googleVerification = process.env.GOOGLE_SITE_VERIFICATION;
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION || "YgFDHn2vxzNaXBOcX9pGPoiIXbEDaF3xPYjXAFZvegU";
 const bingVerification = process.env.BING_SITE_VERIFICATION;
 
 export const metadata: Metadata = {
